@@ -32,6 +32,57 @@
             background-image: linear-gradient(90deg, #111111 0px, #111111 25px, #0044cc 25px, #0044cc 50px);
             background-size: 50px 100%;
         }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.03); filter: brightness(1.15); }
+        }
+        .sponsor-card {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+        .sponsor-card:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        /* Animaciones para el cartel y catálogo de merchandising */
+        @keyframes floatMerch {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes shimmerSweep {
+            0% { transform: translateX(-180%) skewX(-22deg); }
+            45% { transform: translateX(320%) skewX(-22deg); }
+            100% { transform: translateX(320%) skewX(-22deg); }
+        }
+        @keyframes borderPulseBlue {
+            0%, 100% { box-shadow: 0 0 24px rgba(0, 82, 204, 0.35), 0 0 0 1px rgba(59, 130, 246, 0.35); }
+            50% { box-shadow: 0 0 38px rgba(59, 130, 246, 0.6), 0 0 0 2px rgba(245, 158, 11, 0.45); }
+        }
+        .merch-float {
+            animation: floatMerch 4.5s ease-in-out infinite;
+        }
+        .merch-card-glow {
+            animation: borderPulseBlue 3.8s ease-in-out infinite;
+        }
+        .shimmer-layer::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: 0;
+            width: 34%;
+            height: 120%;
+            background: linear-gradient(
+                90deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.08) 25%,
+                rgba(255, 255, 255, 0.48) 50%,
+                rgba(250, 204, 21, 0.22) 65%,
+                transparent 100%
+            );
+            filter: blur(2px);
+            animation: shimmerSweep 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+            z-index: 15;
+        }
     </style>
 </head>
 <body class="bg-interDark text-gray-100 font-sans antialiased overflow-x-hidden relative">
@@ -44,14 +95,14 @@
 <div class="relative z-10 flex flex-col min-h-screen">
 
     <!-- BARRA DE ANUNCIO SUPERIOR -->
-    <div class="bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 text-black text-center py-2 px-4 text-xs font-black tracking-widest uppercase relative z-50 shadow-md flex items-center justify-center gap-2">
-        <i class="fa-solid fa-trophy text-black animate-bounce"></i>
-        <span>¡SIGUE LA COMPETICIÓN OFICIAL Y CONSULTA LAS CLASIFICACIONES!</span>
-        <i class="fa-solid fa-futbol text-black animate-spin"></i>
+    <div class="bg-gradient-to-r from-gray-900 via-zinc-800 to-gray-900 text-amber-400 text-center py-2.5 px-4 text-xs font-black tracking-widest uppercase relative z-45 shadow-md flex items-center justify-center gap-3 border-b border-gray-800">
+        <i class="fa-solid fa-star text-white animate-pulse"></i>
+        <span>¡JORNADA SÁBADO 28 • TODOS AL CAMPO Y NUEVO MERCHANDISING!</span>
+        <i class="fa-solid fa-futbol text-white"></i>
     </div>
 
     <!-- NAVBAR PRINCIPAL -->
-    <nav class="bg-black/95 backdrop-blur-md sticky top-0 z-50 border-b-2 border-interBlue shadow-neon-blue">
+    <nav class="bg-black/95 backdrop-blur-md sticky top-0 z-40 border-b-2 border-interBlue shadow-neon-blue">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-28">
                 <div class="flex items-center space-x-5">
@@ -66,12 +117,15 @@
 
                 <div class="hidden lg:flex items-center space-x-6 text-xs font-black uppercase tracking-wider">
                     <a href="#inicio" class="text-interBlue hover:text-white transition">Inicio</a>
-                    <a href="#clasificaciones" class="text-amber-400 hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-trophy mr-1"></i> Clasificaciones</a>
-                    <a href="#horarios" class="hover:text-interBlue transition"><i class="fa-solid fa-clock mr-1"></i> Horarios</a>
-                    <a href="temporada2526.html" class="text-amber-400 hover:text-amber-300 transition flex items-center bg-amber-500/10 px-3 py-1.5 rounded-md border border-amber-500/20 shadow-neon-gold"><i class="fa-solid fa-star mr-1"></i> Temporada 25/26</a>
-                    <a href="#galeria" class="hover:text-interBlue transition"><i class="fa-solid fa-images mr-1"></i> Galería</a>
-                    <a href="#el-club" class="hover:text-interBlue transition">El Club y Tarifas</a>
-                    <a href="#comunidad" class="hover:text-pink-500 transition"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    <a href="#proximos-partidos" class="text-amber-400 hover:text-amber-300 transition flex items-center animate-pulse"><i class="fa-solid fa-calendar-days mr-1"></i> Próximos Partidos</a>
+                    <a href="#merchandising" class="text-blue-400 hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-shirt mr-1"></i> Merchandising</a>
+                    <a href="#clasificaciones" class="hover:text-interBlue transition">Clasificaciones</a>
+                    <a href="#horarios" class="hover:text-interBlue transition">Horarios</a>
+                    <a href="plantillas.html" class="text-white hover:text-white transition flex items-center"><i class="fa-solid fa-users mr-1.5"></i> Plantillas</a>
+                    <a href="temporada2526.html" class="relative group bg-gradient-to-r from-amber-500/20 to-amber-600/30 border border-amber-500/50 hover:border-amber-400 text-amber-400 px-3 py-1.5 rounded-lg transition flex items-center shadow-neon-gold">
+                        <i class="fa-solid fa-star mr-1.5"></i> Temporada 25/26
+                    </a>
+                    <a href="#galeria" class="hover:text-interBlue transition">Galería</a>
                 </div>
 
                 <div class="lg:hidden">
@@ -82,19 +136,21 @@
             </div>
         </div>
 
-        <div id="mobile-menu" class="hidden lg:hidden bg-black/95 border-t border-gray-900 px-4 py-6 space-y-4 text-xs font-black uppercase tracking-wider transition-all duration-300 shadow-inner">
+        <div id="mobile-menu" class="hidden lg:hidden bg-black/95 border-t border-gray-900 px-4 py-6 space-y-4 text-xs font-black uppercase tracking-wider">
             <a href="#inicio" class="block text-interBlue hover:text-white py-2 border-b border-gray-900">Inicio</a>
-            <a href="#clasificaciones" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900 flex items-center"><i class="fa-solid fa-trophy mr-2"></i> Clasificaciones Oficiales</a>
-            <a href="#horarios" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900"><i class="fa-solid fa-clock mr-2"></i> Horarios</a>
-            <a href="temporada2526.html" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900 flex items-center"><i class="fa-solid fa-star mr-2"></i> Temporada 25/26</a>
-            <a href="#galeria" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900"><i class="fa-solid fa-images mr-2"></i> Galería</a>
+            <a href="#proximos-partidos" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900"><i class="fa-solid fa-calendar-days mr-2"></i> Próximos Partidos</a>
+            <a href="#merchandising" class="block text-blue-400 hover:text-amber-300 py-2 border-b border-gray-900"><i class="fa-solid fa-shirt mr-2"></i> Merchandising Oficial</a>
+            <a href="#clasificaciones" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">Clasificaciones Oficiales</a>
+            <a href="#horarios" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">Horarios</a>
+            <a href="plantillas.html" class="block text-white hover:text-white py-2 border-b border-gray-900"><i class="fa-solid fa-users mr-2"></i> Plantillas Oficiales</a>
+            <a href="temporada2526.html" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900">Temporada 25/26 (Histórico)</a>
+            <a href="#galeria" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">Galería</a>
             <a href="#el-club" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">El Club y Tarifas</a>
-            <a href="#comunidad" class="block text-gray-300 hover:text-pink-500 py-2 border-b border-gray-900">Instagram</a>
         </div>
     </nav>
 
     <!-- HERO PRINCIPAL -->
-    <header id="inicio" class="relative bg-black py-24 px-4 text-center overflow-hidden border-b-4 border-black">
+    <header id="inicio" class="relative bg-black py-20 px-4 text-center overflow-hidden border-b-4 border-black">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-interBlue/20 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto relative z-10 pt-2">
@@ -102,20 +158,373 @@
                 <i class="fa-solid fa-shield-halved animate-pulse"></i> <span>COMPETICIÓN OFICIAL • ¡SENTIMIENTO E INTER!</span>
             </div>
 
-            <h1 class="text-4xl sm:text-7xl font-black text-white italic tracking-tighter leading-none uppercase mb-6">
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-tight uppercase mb-6">
                 Club de Fútbol Inter de Moratalaz <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 drop-shadow-sm">ORGULLO DE BARRIO • SENTIMIENTO EN CADA JORNADA</span>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 drop-shadow-sm text-2xl sm:text-4xl lg:text-5xl block mt-2">ORGULLO DE BARRIO • SENTIMIENTO EN CADA JORNADA</span>
             </h1>
             
-            <p class="text-base sm:text-xl text-gray-300 max-w-3xl mx-auto font-medium leading-relaxed">
+            <p class="text-sm sm:text-lg text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed mb-10">
                 Nuestros equipos defienden con pasión los colores del club cada semana en los campos de Madrid.
             </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-black uppercase tracking-wider">
+                <a href="#proximos-partidos" class="bg-amber-500 hover:bg-amber-600 text-black px-7 py-3.5 rounded-xl shadow-neon-gold transition transform hover:-translate-y-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <span>Próximos Partidos</span>
+                </a>
+                <a href="#merchandising" class="bg-interBlue hover:bg-blue-700 text-white px-7 py-3.5 rounded-xl shadow-neon-blue transition transform hover:-translate-y-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>Merchandising</span>
+                </a>
+            </div>
         </div>
     </header>
 
     <div class="h-4 inter-stripes shadow-inner relative z-20"></div>
 
-    <!-- SECCIÓN DE ACCESO RÁPIDO A CLASIFICACIONES -->
+    <!-- SECCIÓN PRÓXIMOS PARTIDOS (CARTELES EN images/carteles/) -->
+    <section id="proximos-partidos" class="bg-gradient-to-b from-black via-zinc-950 to-black py-20 px-4 border-b border-gray-800 relative z-10 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-interBlue/10 rounded-full blur-[160px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 space-y-12">
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="bg-amber-500 text-black font-black text-xs uppercase px-5 py-2 rounded-full tracking-widest inline-block mb-3 shadow-neon-gold animate-bounce">
+                    <i class="fa-solid fa-calendar-days mr-1.5"></i> SÁBADO 28 DE NOVIEMBRE DE 2026
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight italic uppercase">
+                    🔥 PRÓXIMOS PARTIDOS Y CARTELES
+                </h2>
+                <p class="text-gray-300 text-sm sm:text-base font-medium mt-3">
+                    Consulta las convocatorias de la jornada y haz clic en cada cartel oficial para verlo ampliado.
+                </p>
+                <div class="h-1 w-32 bg-amber-500 mx-auto mt-4 shadow-neon-gold"></div>
+            </div>
+
+            <!-- GRID DE 4 PARTIDOS CON CARTEL INTEGRADO -->
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7">
+                
+                <!-- BENJAMÍN (DERBY INTER) -->
+                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-amber-500/60 hover:border-amber-400 p-5 rounded-3xl shadow-neon-gold backdrop-blur-md flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-amber-500 text-black text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-gold">BENJAMÍN • DERBY</span>
+                            <span class="text-[11px] font-black text-amber-400 uppercase">SÁBADO 28</span>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/benjamin-j2.jpeg', 'Cartel Derby Inter • Benjamín A vs Benjamín B')">
+                            <img src="images/carteles/benjamin-j2.jpeg" alt="Cartel Derby Inter Benjamín A vs Benjamín B" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-2 right-2 bg-black/85 border border-amber-400/50 text-amber-400 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-expand"></i> Ver cartel
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
+                            BENJAMÍN A VS. BENJAMÍN B
+                        </h3>
+                        
+                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-clock text-amber-400 mr-1.5"></i> Hora partido:</span>
+                                <span class="text-amber-400 font-bold">10:00</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
+                                <span class="text-white font-bold">09:30 (ser puntuales)</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
+                                <span class="text-gray-200 font-bold">Wilfred Agbonabare (Entrevías)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
+                        <p class="text-[11px] font-black text-amber-400 uppercase tracking-wider">¡Derby Interrrrr • Ser puntuales!</p>
+                    </div>
+                </div>
+
+                <!-- ALEVÍN (J.6) -->
+                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">ALEVÍN • J.6</span>
+                            <span class="text-[11px] font-black text-blue-400 uppercase">28 NOV 2026</span>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/alevin-j6.jpeg', 'Cartel Alevín Jornada 6 • Innova Moratalaz B vs CDE Inter de Moratalaz')">
+                            <img src="images/carteles/alevin-j6.jpeg" alt="Cartel partido Alevín Jornada 6" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-expand"></i> Ver cartel
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-1">
+                            INNOVA MORATALAZ B VS. INTER
+                        </h3>
+                        <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-3">
+                            Equipación: Azul y Negra
+                        </p>
+                        
+                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora:</span>
+                                <span class="text-blue-400 font-bold">09:00</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Citación:</span>
+                                <span class="text-amber-400 font-bold">08:30</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
+                                <span class="text-gray-200 font-bold">Arroyo Media Legua (Trece Rosas)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
+                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Pasión Fútbol Base • Citación 08:30!</p>
+                    </div>
+                </div>
+
+                <!-- CADETE (J.3 • LIGA MUNICIPAL) -->
+                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">CADETE • J.3</span>
+                            <span class="text-[11px] font-black text-blue-400 uppercase">LIGA MUNICIPAL</span>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/cadete-j3.jpeg', 'Cartel Cadete Jornada 3 • Inter de Moratalaz vs CEU San Pablo')">
+                            <img src="images/carteles/cadete-j3.jpeg" alt="Cartel partido Cadete Jornada 3 Inter de Moratalaz vs CEU San Pablo" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-expand"></i> Ver cartel
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
+                            INTER DE MORATALAZ (LOCAL) VS. CEU SAN PABLO
+                        </h3>
+                        
+                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora partido:</span>
+                                <span class="text-blue-400 font-bold">10:30</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
+                                <span class="text-amber-400 font-bold">09:45 (ser puntuales)</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
+                                <span class="text-gray-200 font-bold">Wilfred Agbonabare (Entrevías)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
+                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Vamooooos Interrrrr!</p>
+                    </div>
+                </div>
+
+                <!-- INFANTIL (J.8) -->
+                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">INFANTIL • J.8</span>
+                            <span class="text-[11px] font-black text-blue-400 uppercase">SÁBADO 28 NOV</span>
+                        </div>
+
+                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/infantil-j8.jpeg', 'Cartel Infantil Jornada 8 • CDE Inter de Moratalaz vs CDE Innova Moratalaz C')">
+                            <img src="images/carteles/infantil-j8.jpeg" alt="Cartel partido Infantil Jornada 8" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-expand"></i> Ver cartel
+                            </div>
+                        </div>
+
+                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
+                            C.D.E INTER VS. C.D.E INNOVA MORATALAZ C
+                        </h3>
+                        
+                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora partido:</span>
+                                <span class="text-blue-400 font-bold">12:00</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
+                                <span class="text-amber-400 font-bold">11:15 (ser puntuales)</span>
+                            </div>
+                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
+                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
+                                <span class="text-gray-200 font-bold">La Almudena (C\ Nicolás Salmerón)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
+                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Venir a animar al Inter!</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="h-4 inter-stripes relative z-20"></div>
+
+    <!-- SECCIÓN MERCHANDISING OFICIAL (CARTEL INTERACTIVO + CATÁLOGO ANIMADO) -->
+    <section id="merchandising" class="bg-gradient-to-b from-black via-blue-950/20 to-interDark py-20 px-4 border-b border-gray-800 relative z-10 overflow-hidden">
+        <div class="absolute -top-24 right-0 w-[520px] h-[520px] bg-interBlue/20 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[420px] h-[420px] bg-amber-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="bg-interBlue/20 text-blue-300 border border-blue-400/40 font-black text-xs uppercase px-4 py-1.5 rounded-full tracking-widest inline-block mb-3 shadow-neon-blue">
+                    <i class="fa-solid fa-bag-shopping text-amber-400 mr-1.5"></i> JUNTOS SOMOS MÁS • VENTA OFICIAL
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight italic uppercase">
+                    MERCHANDISING <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-amber-400">INTER DE MORATALAZ</span>
+                </h2>
+                <p class="text-gray-300 text-xs sm:text-sm mt-3 font-medium">
+                    Viste los colores del club dentro y fuera del campo con nuestro catálogo oficial de invierno, balones y bufandas.
+                </p>
+                <div class="h-1 w-28 bg-gradient-to-r from-interBlue via-amber-400 to-interBlue mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- COLUMNA IZQUIERDA: CARTEL OFICIAL CON ANIMACIÓN Y ZOOM -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="w-full max-w-md merch-float">
+                        <div class="relative rounded-3xl overflow-hidden border-2 border-blue-400/60 bg-gradient-to-b from-gray-900 via-black to-blue-950/60 p-3 merch-card-glow shimmer-layer group cursor-pointer" onclick="abrirModalImagen('images/carteles/merchandising.jpeg', 'Catálogo Oficial • Club Inter de Moratalaz')">
+                            <div class="relative rounded-2xl overflow-hidden bg-black">
+                                <img src="images/carteles/merchandising.jpeg" alt="Catálogo de venta oficial Club Inter de Moratalaz" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-sm border border-amber-400/50 text-amber-400 text-[10px] font-black uppercase px-3 py-1 rounded-full tracking-wider z-10">
+                                    <i class="fa-solid fa-sparkles mr-1"></i> Cartel Oficial
+                                </div>
+                                <div class="absolute bottom-3 inset-x-3 bg-black/85 backdrop-blur-md border border-blue-400/40 text-white py-2.5 px-4 rounded-xl flex items-center justify-between text-xs font-black uppercase tracking-wider transition group-hover:bg-interBlue group-hover:border-white z-10">
+                                    <span><i class="fa-solid fa-magnifying-glass-plus mr-1.5 text-amber-400 group-hover:text-white"></i> Ampliar Cartel</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-[11px] text-gray-400 mt-4 text-center">
+                        Haz clic sobre el cartel para verlo a pantalla completa.
+                    </p>
+                </div>
+
+                <!-- COLUMNA DERECHA: TARJETAS INTERACTIVAS DE PRECIOS Y ARTÍCULOS -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- SUDADERA VIRGINIA -->
+                        <div class="bg-gray-900/90 border border-blue-500/40 hover:border-amber-400 rounded-2xl p-5 transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-neon-blue flex items-center justify-between group">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-interBlue/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 group-hover:text-amber-400 transition">
+                                    <i class="fa-solid fa-shirt"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-blue-400 block">Entrenamiento</span>
+                                    <h3 class="text-base font-black text-white italic uppercase">Sudadera Virginia</h3>
+                                </div>
+                            </div>
+                            <span class="bg-amber-500 text-black font-black text-base px-3.5 py-1.5 rounded-xl shadow-neon-gold">20 €</span>
+                        </div>
+
+                        <!-- CHUBASQUERO LAURA -->
+                        <div class="bg-gray-900/90 border border-blue-500/40 hover:border-amber-400 rounded-2xl p-5 transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-neon-blue flex items-center justify-between group">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-interBlue/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 group-hover:text-amber-400 transition">
+                                    <i class="fa-solid fa-cloud-showers-heavy"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-blue-400 block">Lluvia y Grada</span>
+                                    <h3 class="text-base font-black text-white italic uppercase">Chubasquero Laura</h3>
+                                </div>
+                            </div>
+                            <span class="bg-amber-500 text-black font-black text-base px-3.5 py-1.5 rounded-xl shadow-neon-gold">18 €</span>
+                        </div>
+
+                        <!-- ABRIGO YAGO -->
+                        <div class="bg-gray-900/90 border border-blue-500/40 hover:border-amber-400 rounded-2xl p-5 transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-neon-blue flex items-center justify-between group">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-interBlue/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 group-hover:text-amber-400 transition">
+                                    <i class="fa-solid fa-snowflake"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-blue-400 block">Invierno</span>
+                                    <h3 class="text-base font-black text-white italic uppercase">Abrigo Yago</h3>
+                                </div>
+                            </div>
+                            <span class="bg-amber-500 text-black font-black text-base px-3.5 py-1.5 rounded-xl shadow-neon-gold">45 €</span>
+                        </div>
+
+                        <!-- PARKA LEYRE -->
+                        <div class="bg-gray-900/90 border border-blue-500/40 hover:border-amber-400 rounded-2xl p-5 transition-all duration-300 transform hover:-translate-y-1.5 hover:shadow-neon-blue flex items-center justify-between group">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-12 h-12 rounded-xl bg-interBlue/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-xl group-hover:scale-110 group-hover:text-amber-400 transition">
+                                    <i class="fa-solid fa-vest-patches"></i>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-black uppercase tracking-widest text-blue-400 block">Invierno</span>
+                                    <h3 class="text-base font-black text-white italic uppercase">Parka Leyre</h3>
+                                </div>
+                            </div>
+                            <span class="bg-amber-500 text-black font-black text-base px-3.5 py-1.5 rounded-xl shadow-neon-gold">40 €</span>
+                        </div>
+                    </div>
+
+                    <!-- BALONES OFICIALES RFFM -->
+                    <div class="bg-gradient-to-r from-gray-900 via-blue-950/40 to-gray-900 border-2 border-interBlue/60 rounded-2xl p-6 shadow-neon-blue flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="bg-amber-500 text-black text-[10px] font-black uppercase px-2.5 py-0.5 rounded-md">RFFM TALLA 4 Y 5</span>
+                                <span class="text-xs font-black text-amber-400 uppercase tracking-wider">Balones Oficiales</span>
+                            </div>
+                            <h4 class="text-lg font-black text-white italic uppercase">Balones Karma Kromax</h4>
+                            <p class="text-xs text-gray-300">
+                                Añade el escudo del club por <strong class="text-amber-400">+2,50 €</strong> adicionales.
+                            </p>
+                        </div>
+                        <div class="bg-black/80 border border-amber-400/50 px-5 py-3 rounded-2xl text-center flex-shrink-0">
+                            <span class="text-2xl font-black text-amber-400 block leading-none">30 €</span>
+                            <span class="text-[10px] text-gray-300 font-bold uppercase">+2,50 € con escudo</span>
+                        </div>
+                    </div>
+
+                    <!-- BUFANDA INTER -->
+                    <div class="bg-gradient-to-r from-interBlue/30 via-gray-900 to-interBlue/30 border-2 border-amber-400/60 rounded-2xl p-6 shadow-neon-gold flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-400 text-2xl animate-pulse">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg sm:text-xl font-black text-white italic uppercase">¡Anima al Inter con tu Bufanda!</h4>
+                                <p class="text-xs text-gray-300">Bufanda oficial del club para llevar en cada grada.</p>
+                            </div>
+                        </div>
+                        <span class="bg-amber-500 hover:bg-amber-400 text-black font-black text-xl px-5 py-2.5 rounded-xl shadow-neon-gold transition transform hover:scale-105">
+                            8 €
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL PARA VER CARTELES DE PARTIDOS Y MERCHANDISING AMPLIADOS -->
+    <div id="modal-cartel" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="cerrarModalCartel()">
+        <div class="relative max-w-2xl w-full bg-gray-950 border-2 border-blue-400/60 rounded-3xl p-4 shadow-neon-blue" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-800">
+                <span id="modal-cartel-titulo" class="text-xs sm:text-sm font-black text-amber-400 uppercase italic tracking-wider">
+                    <i class="fa-solid fa-image mr-1.5"></i> Cartel Oficial • Club Inter de Moratalaz
+                </span>
+                <button onclick="cerrarModalCartel()" class="bg-gray-800 hover:bg-red-600 text-white w-9 h-9 rounded-xl flex items-center justify-center transition" aria-label="Cerrar cartel">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+            <div class="max-h-[78vh] overflow-y-auto rounded-2xl bg-black">
+                <img id="modal-cartel-img" src="" alt="Cartel ampliado" class="w-full h-auto object-contain mx-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE CLASIFICACIONES -->
     <section id="clasificaciones" class="bg-gradient-to-b from-black via-gray-950 to-interDark py-16 relative z-10 border-b border-gray-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12">
@@ -128,26 +537,22 @@
                 <p class="text-gray-400 text-xs sm:text-sm mt-3">Haz clic en la categoría de tu equipo para ir directamente a la ficha de competición oficial</p>
             </div>
 
-            <!-- TARJETAS DESTACADAS CADA CATEGORÍA -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-                
-                <!-- BOTÓN BENJAMÍN -->
-                <a href="#" class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-gray-800 hover:border-amber-500 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-gold flex flex-col justify-between">
+                <div class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-amber-500/60 hover:border-amber-400 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-gold flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
-                            <span class="bg-gray-800 text-gray-300 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider">MUNICIPAL</span>
-                            <i class="fa-solid fa-child-reaching text-2xl text-gray-500 group-hover:text-amber-400 transition"></i>
+                            <span class="bg-amber-500 text-black text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-neon-gold">MUNICIPAL</span>
+                            <i class="fa-solid fa-calendar-days text-2xl text-amber-400 animate-pulse"></i>
                         </div>
-                        <h3 class="text-2xl font-black text-white italic uppercase tracking-tight mb-1">BENJAMÍN</h3>
-                        <p class="text-[11px] text-gray-400 mb-6">Fútbol 7</p>
+                        <h3 class="text-2xl font-black text-white italic uppercase tracking-tight mb-1">BENJAMÍN B</h3>
+                        <p class="text-[11px] text-gray-400 mb-6">Fútbol 7 • Sede Wilfred</p>
                     </div>
-                    <div class="w-full bg-gray-800 group-hover:bg-amber-500 text-gray-300 group-hover:text-black font-black text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center transition flex items-center justify-center space-x-2">
-                        <span>Ver Clasificación</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </div>
-                </a>
+                    <button id="btn-toggle-benjamin" class="w-full bg-amber-500 hover:bg-amber-600 text-black font-black text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center transition flex items-center justify-center space-x-2 shadow-neon-gold cursor-pointer">
+                        <i class="fa-solid fa-eye text-xs"></i>
+                        <span id="btn-text">Ver Calendario</span>
+                    </button>
+                </div>
 
-                <!-- BOTÓN ALEVÍN (ACTIVO) -->
                 <a href="https://www.rffm.es/competicion/calendario?temporada=22&tipojuego=2&competicion=26738071&grupo=26738090" target="_blank" rel="noopener noreferrer" class="group relative bg-gradient-to-b from-gray-900 via-blue-950/40 to-black border-2 border-interBlue hover:border-blue-400 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-blue flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -155,7 +560,7 @@
                             <i class="fa-solid fa-trophy text-2xl text-amber-400 animate-pulse"></i>
                         </div>
                         <h3 class="text-2xl font-black text-white italic uppercase tracking-tight mb-1">ALEVÍN</h3>
-                        <p class="text-[11px] text-gray-400 mb-6">Fútbol 7</p>
+                        <p class="text-[11px] text-gray-400 mb-6">Fútbol 7 • Sede Trece Rosas</p>
                     </div>
                     <div class="w-full bg-interBlue group-hover:bg-blue-600 text-white font-black text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center transition flex items-center justify-center space-x-2 shadow-neon-blue">
                         <i class="fa-solid fa-globe text-xs"></i>
@@ -164,7 +569,6 @@
                     </div>
                 </a>
 
-                <!-- BOTÓN INFANTIL (ACTIVO) -->
                 <a href="https://www.rffm.es/competicion/calendario?temporada=22&tipojuego=1&competicion=26738324&grupo=26738347&jornada=1" target="_blank" rel="noopener noreferrer" class="group relative bg-gradient-to-b from-gray-900 via-blue-950/40 to-black border-2 border-interBlue hover:border-blue-400 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-blue flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
@@ -181,64 +585,253 @@
                     </div>
                 </a>
 
-                <!-- BOTÓN CADETE -->
-                <a href="#" class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-gray-800 hover:border-amber-500 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-gold flex flex-col justify-between">
+                <div class="group relative bg-gradient-to-b from-gray-900 to-black border-2 border-gray-800 hover:border-amber-500 rounded-2xl p-6 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-neon-gold flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <span class="bg-gray-800 text-gray-300 text-[10px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider">MUNICIPAL</span>
-                            <i class="fa-solid fa-user-ninja text-2xl text-gray-500 group-hover:text-amber-400 transition"></i>
+                            <span class="text-[10px] bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded font-bold">Activo</span>
                         </div>
                         <h3 class="text-2xl font-black text-white italic uppercase tracking-tight mb-1">CADETE</h3>
                         <p class="text-[11px] text-gray-400 mb-6">Fútbol 11</p>
                     </div>
-                    <div class="w-full bg-gray-800 group-hover:bg-amber-500 text-gray-300 group-hover:text-black font-black text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center transition flex items-center justify-center space-x-2">
-                        <span>Ver Clasificación</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    <div class="w-full bg-gray-800 text-gray-400 font-black text-xs uppercase tracking-wider py-3 px-4 rounded-xl text-center flex items-center justify-center space-x-2">
+                        <span>Ficha Oficial</span>
                     </div>
-                </a>
-
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SECCIÓN DE HORARIOS DE ENTRENAMIENTO -->
+    <!-- SECCIÓN CALENDARIO BENJAMÍN B (OCULTO POR DEFECTO, SE ABRE AL CLIC) -->
+    <section id="calendario-benjamin-b" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10 hidden">
+        <div class="bg-gradient-to-br from-gray-900/90 via-black to-gray-900/90 border-2 border-amber-500/50 rounded-3xl p-6 sm:p-10 shadow-neon-gold backdrop-blur-md">
+            <div class="flex flex-col lg:flex-row items-center justify-between mb-8 pb-6 border-b border-gray-800 gap-6 text-center lg:text-left">
+                <div>
+                    <span class="bg-amber-500/20 text-amber-400 border border-amber-500/30 text-[10px] font-black uppercase px-3.5 py-1.5 rounded-full tracking-widest inline-block mb-3 shadow-neon-gold">
+                        <i class="fa-solid fa-futbol mr-1.5"></i> CALENDARIO MUNICIPAL OFICIAL
+                    </span>
+                    <h3 class="text-3xl sm:text-4xl font-black text-white italic uppercase tracking-tight">
+                        BENJAMÍN B • TEMPORADA 2026/2027
+                    </h3>
+                    <p class="text-gray-400 text-xs sm:text-sm mt-2">Consulta los horarios, fechas y rivales de la competición municipal</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="bg-black/80 border border-gray-800 px-5 py-3 rounded-2xl flex items-center space-x-3">
+                        <i class="fa-solid fa-map-pin text-red-500 text-xl"></i>
+                        <div class="text-left">
+                            <span class="text-[10px] text-gray-400 uppercase font-bold block">Sede / Campo Habitual</span>
+                            <span class="text-xs sm:text-sm font-black text-white">WILFRED AGBONAVBARE</span>
+                        </div>
+                    </div>
+                    <button id="btn-cerrar-calendario" class="bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white px-4 py-3 rounded-2xl border border-gray-700 text-xs font-black uppercase transition" title="Cerrar calendario">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabla actualizada de partidos Benjamín B -->
+            <div class="overflow-x-auto pb-2">
+                <table class="w-full text-left border-collapse min-w-[700px] text-xs sm:text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-800 text-amber-400 font-bold uppercase tracking-wider bg-black/40">
+                            <th class="py-3.5 px-4 rounded-l-xl">Jornada</th>
+                            <th class="py-3.5 px-4">Día</th>
+                            <th class="py-3.5 px-4">Hora</th>
+                            <th class="py-3.5 px-4">Rival</th>
+                            <th class="py-3.5 px-4 rounded-r-xl">Campo</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-300 divide-y divide-gray-850 font-medium">
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 1</td>
+                            <td class="py-3.5 px-4">5/12/26</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">SIGLO FC</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 2</td>
+                            <td class="py-3.5 px-4">21/11/26</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">WILFRED</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 3</td>
+                            <td class="py-3.5 px-4">28/11/26</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-interBlue">INTER A</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="bg-red-950/30 text-red-400 font-bold border-y border-red-900/40">
+                            <td class="py-3.5 px-4">JORNADA 4</td>
+                            <td class="py-3.5 px-4">12/12/26</td>
+                            <td class="py-3.5 px-4">-</td>
+                            <td class="py-3.5 px-4 uppercase tracking-wider" colspan="2"><i class="fa-solid fa-mug-hot mr-2"></i> DESCANSAMOS</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 5</td>
+                            <td class="py-3.5 px-4">19/12/26</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LOS OLMOS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 6</td>
+                            <td class="py-3.5 px-4">9/1/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LEONES VALLECAS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 7</td>
+                            <td class="py-3.5 px-4">16/1/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">MADRID SUR</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 8</td>
+                            <td class="py-3.5 px-4">23/1/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">SIGLO FC</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 9</td>
+                            <td class="py-3.5 px-4">30/1/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">WILFRED</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 10</td>
+                            <td class="py-3.5 px-4">6/2/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-interBlue">INTER A</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="bg-red-950/30 text-red-400 font-bold border-y border-red-900/40">
+                            <td class="py-3.5 px-4">JORNADA 11</td>
+                            <td class="py-3.5 px-4">20/2/27</td>
+                            <td class="py-3.5 px-4">-</td>
+                            <td class="py-3.5 px-4 uppercase tracking-wider" colspan="2"><i class="fa-solid fa-mug-hot mr-2"></i> DESCANSAMOS</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 12</td>
+                            <td class="py-3.5 px-4">27/2/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LOS OLMOS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 13</td>
+                            <td class="py-3.5 px-4">6/3/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LEONES VALLECAS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 14</td>
+                            <td class="py-3.5 px-4">13/3/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">MADRID SUR</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 15</td>
+                            <td class="py-3.5 px-4">10/4/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">SIGLO FC</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 16</td>
+                            <td class="py-3.5 px-4">17/4/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">WILFRED</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 17</td>
+                            <td class="py-3.5 px-4">24/4/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-interBlue">INTER A</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="bg-red-950/30 text-red-400 font-bold border-y border-red-900/40">
+                            <td class="py-3.5 px-4">JORNADA 18</td>
+                            <td class="py-3.5 px-4">8/5/27</td>
+                            <td class="py-3.5 px-4">-</td>
+                            <td class="py-3.5 px-4 uppercase tracking-wider" colspan="2"><i class="fa-solid fa-mug-hot mr-2"></i> DESCANSAMOS</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 19</td>
+                            <td class="py-3.5 px-4">22/5/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">10:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LOS OLMOS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 20</td>
+                            <td class="py-3.5 px-4">29/5/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">11:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">LEONES VALLECAS</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                        <tr class="hover:bg-black/60 transition">
+                            <td class="py-3.5 px-4 font-black text-white">JORNADA 21</td>
+                            <td class="py-3.5 px-4">5/6/27</td>
+                            <td class="py-3.5 px-4 text-amber-400 font-bold">12:00</td>
+                            <td class="py-3.5 px-4 font-bold text-gray-200">MADRID SUR</td>
+                            <td class="py-3.5 px-4 text-gray-400">WILFRED AGBONAVBARE</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- HORARIOS DE ENTRENAMIENTO -->
     <section id="horarios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
         <div class="text-center max-w-3xl mx-auto mb-12">
             <span class="bg-interBlue/20 text-interBlue border border-interBlue/40 font-black text-xs uppercase px-4 py-1.5 rounded-full tracking-widest inline-block mb-3">
-                <i class="fa-solid fa-clock mr-1"></i> DETALLES DE ENTRENAMIENTO
+                <i class="fa-solid fa-clock mr-1"></i> DETALLES DE ENTRENAMIENTO Y SEDES
             </span>
-            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight italic uppercase">SEDES Y HORARIOS</h2>
+            <h2 class="text-4xl sm:text-5xl font-black text-white tracking-tight italic uppercase">SEDES OFICIALES</h2>
             <div class="h-1 w-24 bg-interBlue mx-auto mt-4"></div>
         </div>
 
         <div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                <div class="bg-gradient-to-b from-gray-900 to-black border border-interBlue/40 rounded-2xl p-6 shadow-xl flex items-start space-x-4">
-                    <div class="bg-interBlue/20 border border-interBlue/50 text-interBlue p-4 rounded-xl text-2xl flex-shrink-0">
-                        <i class="fa-solid fa-child"></i>
-                    </div>
-                    <div class="flex-grow">
-                        <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest block">Fútbol 7</span>
-                        <h4 class="text-lg font-black text-white uppercase italic">Benjamín y Alevín</h4>
-                        <p class="text-xs text-gray-300 mt-1 mb-3"><i class="fa-solid fa-map-pin text-red-500 mr-1"></i> Polideportivo La Elipa</p>
-                        <div class="bg-black/60 border border-gray-800 p-2.5 rounded-lg inline-block w-full">
-                            <span class="text-[10px] text-gray-400 uppercase font-bold block mb-0.5">Días de entreno:</span>
-                            <span class="text-xs font-black text-amber-400"><i class="fa-solid fa-clock text-interBlue mr-1"></i> Miércoles y Viernes de 16:30 a 17:30</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <div class="bg-gradient-to-b from-gray-900 to-black border-2 border-interBlue/40 hover:border-interBlue rounded-2xl p-6 shadow-xl flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest bg-amber-500/10 px-2.5 py-1 rounded">Fútbol 7 (Benjamines)</span>
+                            <i class="fa-solid fa-child text-interBlue text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-white uppercase italic mb-1">Benjamines</h4>
+                        <p class="text-xs text-gray-300 mb-4 flex items-center"><i class="fa-solid fa-map-pin text-red-500 mr-1.5 text-sm"></i> Campo Wilfred Agbonavbare</p>
+                        
+                        <div class="bg-black/70 border border-gray-800 p-3.5 rounded-xl mb-4">
+                            <span class="text-[10px] text-gray-400 uppercase font-bold block mb-1">Sede fija:</span>
+                            <span class="text-xs font-black text-amber-400">Instalación municipal Wilfred Agbonavbare</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-gradient-to-b from-gray-900 to-black border border-interBlue/40 rounded-2xl p-6 shadow-xl flex items-start space-x-4">
-                    <div class="bg-interBlue/20 border border-interBlue/50 text-interBlue p-4 rounded-xl text-2xl flex-shrink-0">
-                        <i class="fa-solid fa-user-ninja"></i>
-                    </div>
-                    <div class="flex-grow">
-                        <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest block">Fútbol 11</span>
-                        <h4 class="text-lg font-black text-white uppercase italic">Infantil y Cadete</h4>
-                        <p class="text-xs text-gray-300 mt-1 mb-3"><i class="fa-solid fa-map-pin text-red-500 mr-1"></i> Polideportivo de Moratalaz</p>
-                        <div class="bg-black/60 border border-gray-800 p-2.5 rounded-lg inline-block w-full">
-                            <span class="text-[10px] text-gray-400 uppercase font-bold block mb-0.5">Días de entreno:</span>
-                            <span class="text-xs font-black text-amber-400"><i class="fa-solid fa-clock text-interBlue mr-1"></i> Miércoles y Viernes de 16:00 a 17:30</span>
+                <div class="bg-gradient-to-b from-gray-900 to-black border-2 border-interBlue/40 hover:border-interBlue rounded-2xl p-6 shadow-xl flex flex-col justify-between transition duration-300">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest bg-amber-500/10 px-2.5 py-1 rounded">Fútbol 7 (Alevines)</span>
+                            <i class="fa-solid fa-user-ninja text-interBlue text-xl"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-white uppercase italic mb-1">Alevines</h4>
+                        <p class="text-xs text-gray-300 mb-4 flex items-center"><i class="fa-solid fa-map-pin text-red-500 mr-1.5 text-sm"></i> Campo de las Trece Rosas</p>
+                        
+                        <div class="bg-black/70 border border-gray-800 p-3.5 rounded-xl mb-4">
+                            <span class="text-[10px] text-gray-400 uppercase font-bold block mb-1">Sede fija:</span>
+                            <span class="text-xs font-black text-amber-400">Cementerio de la Almudena (Trece Rosas)</span>
                         </div>
                     </div>
                 </div>
@@ -268,8 +861,11 @@
                         <i class="fa-solid fa-chevron-right text-base"></i>
                     </button>
 
-                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/80 px-4 py-1.5 rounded-full border border-gray-880 text-[11px] font-black tracking-widest text-gray-300 z-30 select-none">
-                        FOTO <span id="carousel-index" class="text-interBlue">1</span> / <span id="carousel-total">0</span>
+                    <div class="absolute bottom-4 inset-x-0 flex flex-col items-center justify-center space-y-2 z-30 select-none pointer-events-none">
+                        <div class="bg-black/80 px-4 py-1.5 rounded-full border border-gray-800 text-[11px] font-black tracking-widest text-gray-300">
+                            FOTO <span id="carousel-index" class="text-interBlue">1</span> / <span id="carousel-total">0</span>
+                        </div>
+                        <div id="carousel-dots" class="flex items-center space-x-1.5 pointer-events-auto"></div>
                     </div>
                 </div>
             </div>
@@ -287,10 +883,7 @@
                 <div class="h-1 w-16 bg-interBlue mx-auto mt-3"></div>
             </div>
 
-            <!-- TABLAS CUOTAS -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12 text-xs">
-                
-                <!-- FEDERADO -->
                 <div class="bg-gray-900/90 p-6 rounded-2xl border-2 border-interBlue/40 shadow-neon-blue">
                     <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
                         <h3 class="text-base font-black text-white italic uppercase tracking-wider text-interBlue flex items-center">
@@ -299,8 +892,8 @@
                         <span class="text-[10px] bg-interBlue/20 text-interBlue border border-interBlue/30 px-2 py-0.5 rounded font-black">ALEVÍN / INFANTIL</span>
                     </div>
                     
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
+                    <div class="overflow-x-auto pb-2">
+                        <table class="w-full text-left border-collapse min-w-[450px]">
                             <thead>
                                 <tr class="border-b border-gray-800 text-gray-400 font-bold text-[11px]">
                                     <th class="pb-2">CONCEPTO</th>
@@ -351,7 +944,6 @@
                     </div>
                 </div>
 
-                <!-- MUNICIPAL -->
                 <div class="bg-gray-900/90 p-6 rounded-2xl border-2 border-amber-500/40 shadow-neon-gold">
                     <div class="flex items-center justify-between mb-4 border-b border-gray-800 pb-3">
                         <h3 class="text-base font-black text-white italic uppercase tracking-wider text-amber-400 flex items-center">
@@ -360,8 +952,8 @@
                         <span class="text-[10px] bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded font-black">BENJAMÍN Y CADETE</span>
                     </div>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
+                    <div class="overflow-x-auto pb-2">
+                        <table class="w-full text-left border-collapse min-w-[320px]">
                             <thead>
                                 <tr class="border-b border-gray-800 text-gray-400 font-bold text-[11px]">
                                     <th class="pb-2">CONCEPTO</th>
@@ -399,10 +991,8 @@
                         </table>
                     </div>
                 </div>
-
             </div>
 
-            <!-- NORMATIVA Y DETALLES DE PAGO -->
             <div class="bg-gradient-to-r from-gray-900 via-black to-gray-900 border border-gray-800 p-6 rounded-2xl mb-12 text-xs space-y-2.5 text-gray-300 shadow-xl">
                 <p class="text-amber-400 font-black uppercase text-xs tracking-wider mb-2 flex items-center">
                     <i class="fa-solid fa-circle-info mr-2 text-base"></i> NORMATIVA Y CONDICIONES DE PAGO:
@@ -414,7 +1004,7 @@
                     <li>Los 50 € de la inscripción se pagarán mediante una transferencia el <strong>20-30 de junio</strong>.</li>
                     <li>Los 70 € de ropa se pagarán mediante una transferencia el <strong>1-5 de julio</strong>.</li>
                 </ul>
-                <div class="mt-4 pt-3 border-t border-gray-800">
+                <div class="mt-4 pt-3 border border-gray-800">
                     <span class="text-[10px] text-gray-400 uppercase font-bold block mb-1">Los dos pagos se realizarán al número de cuenta del club:</span>
                     <p class="text-sm font-mono font-black text-amber-400 select-all bg-black p-2.5 rounded-lg border border-gray-800 inline-block">
                         IBAN: ES19 0128 0030 3701 0007 2933
@@ -422,7 +1012,6 @@
                 </div>
             </div>
 
-            <!-- DATOS DEL CLUB -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div class="bg-gray-900/60 p-8 rounded-2xl border border-gray-850 hover:border-interBlue/40 hover:scale-105 transition duration-300 relative group overflow-hidden shadow-lg backdrop-blur-sm">
                     <div class="text-4xl text-interBlue font-black mb-4"><i class="fa-solid fa-users"></i> +95</div>
@@ -443,7 +1032,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN COMUNIDAD INSTAGRAM -->
+    <!-- INSTAGRAM -->
     <section id="comunidad" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
         <div class="bg-gradient-to-r from-interBlue to-blue-900 rounded-3xl overflow-hidden shadow-neon-blue p-8 sm:p-12 text-center flex flex-col items-center">
             <div class="bg-gradient-to-tr from-purple-600 via-pink-500 to-amber-500 p-5 rounded-full shadow-insta-glow mb-6 text-4xl text-white transform hover:rotate-12 transition duration-300">
@@ -462,25 +1051,29 @@
 
     <div class="h-4 inter-stripes relative z-20"></div>
 
-    <!-- SECCIÓN NUESTROS COLABORADORES -->
+    <!-- NUESTROS COLABORADORES -->
     <section id="colaboradores" class="bg-black py-16 border-t border-b border-gray-900 relative z-10">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <span class="text-amber-400 font-black text-xs uppercase tracking-widest block mb-2">APOYANDO AL DEPORTE DE BARRIO</span>
-            <h2 class="text-3xl font-black text-white italic uppercase tracking-tight mb-10">NUESTROS COLABORADORES</h2>
+            <h2 class="text-3xl font-black text-white italic uppercase tracking-tight mb-12">NUESTROS COLABORADORES</h2>
             
-            <div class="flex flex-wrap items-center justify-center gap-8 md:gap-16">
-                <div class="flex flex-col items-center group">
-                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-interBlue/40 bg-black p-3 shadow-neon-blue transition transform group-hover:scale-105 duration-300">
-                        <img src="images/colaboradores/el-july.jpg" alt="Bar El July - Colaborador Oficial" class="w-full h-full object-contain rounded-xl">
+            <div class="flex flex-wrap items-center justify-center gap-10 md:gap-20">
+                <div class="flex flex-col items-center group sponsor-card">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-interBlue/60 bg-gradient-to-b from-gray-900 to-black p-3.5 shadow-neon-blue transition-all duration-500 transform group-hover:scale-110 group-hover:border-interBlue group-hover:shadow-[0_0_35px_rgba(0,82,204,0.7)] relative">
+                        <img src="images/colaboradores/el-july.jpg" alt="Bar El July - Colaborador Oficial" class="w-full h-full object-contain rounded-2xl filter group-hover:brightness-110 transition duration-300">
+                        <div class="absolute inset-0 bg-interBlue/10 opacity-0 group-hover:opacity-100 transition duration-300 rounded-3xl pointer-events-none"></div>
                     </div>
-                    <span class="text-xs font-black text-gray-300 mt-4 uppercase tracking-wider group-hover:text-amber-400 transition">Bar El July</span>
+                    <span class="text-xs font-black text-gray-200 mt-5 uppercase tracking-widest group-hover:text-amber-400 transition">Bar El July</span>
+                    <span class="text-[10px] text-gray-500 font-bold uppercase mt-0.5 tracking-wider">Patrocinador Oficial</span>
                 </div>
 
-                <div class="flex flex-col items-center group">
-                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-2 border-amber-500/40 bg-black p-3 shadow-neon-gold transition transform group-hover:scale-105 duration-300">
-                        <img src="images/colaboradores/pobre-nico.jpg" alt="Cervecería Pobre Nico - Colaborador Oficial" class="w-full h-full object-contain rounded-xl">
+                <div class="flex flex-col items-center group sponsor-card">
+                    <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl overflow-hidden border-2 border-amber-500/60 bg-gradient-to-b from-gray-900 to-black p-3.5 shadow-neon-gold transition-all duration-500 transform group-hover:scale-110 group-hover:border-amber-400 group-hover:shadow-[0_0_35px_rgba(245,158,11,0.7)] relative">
+                        <img src="images/colaboradores/pobre-nico.jpg" alt="Cervecería Pobre Nico - Colaborador Oficial" class="w-full h-full object-contain rounded-2xl filter group-hover:brightness-110 transition duration-300">
+                        <div class="absolute inset-0 bg-amber-500/10 opacity-0 group-hover:opacity-100 transition duration-300 rounded-3xl pointer-events-none"></div>
                     </div>
-                    <span class="text-xs font-black text-gray-300 mt-4 uppercase tracking-wider group-hover:text-amber-400 transition">Cervecería Pobre Nico</span>
+                    <span class="text-xs font-black text-gray-200 mt-5 uppercase tracking-widest group-hover:text-amber-400 transition">Cervecería Pobre Nico</span>
+                    <span class="text-[10px] text-gray-500 font-bold uppercase mt-0.5 tracking-wider">Patrocinador Oficial</span>
                 </div>
             </div>
         </div>
@@ -531,6 +1124,59 @@ if (mobileMenuBtn && mobileMenu) {
     });
 }
 
+function abrirModalImagen(src, titulo) {
+    const modal = document.getElementById('modal-cartel');
+    const img = document.getElementById('modal-cartel-img');
+    const titleEl = document.getElementById('modal-cartel-titulo');
+    if (modal && img) {
+        img.src = src;
+        if (titleEl && titulo) {
+            titleEl.innerHTML = `<i class="fa-solid fa-image mr-1.5"></i> ${titulo}`;
+        }
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+}
+
+function cerrarModalCartel() {
+    const modal = document.getElementById('modal-cartel');
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') cerrarModalCartel();
+});
+
+const btnToggleBenjamin = document.getElementById('btn-toggle-benjamin');
+const btnCerrarCalendario = document.getElementById('btn-cerrar-calendario');
+const calendarioBenjaminB = document.getElementById('calendario-benjamin-b');
+const btnText = document.getElementById('btn-text');
+
+if (btnToggleBenjamin && calendarioBenjaminB) {
+    btnToggleBenjamin.addEventListener('click', () => {
+        const isHidden = calendarioBenjaminB.classList.contains('hidden');
+        if (isHidden) {
+            calendarioBenjaminB.classList.remove('hidden');
+            btnText.textContent = "Ocultar Calendario";
+            calendarioBenjaminB.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            calendarioBenjaminB.classList.add('hidden');
+            btnText.textContent = "Ver Calendario";
+        }
+    });
+}
+
+if (btnCerrarCalendario && calendarioBenjaminB) {
+    btnCerrarCalendario.addEventListener('click', () => {
+        calendarioBenjaminB.classList.add('hidden');
+        if (btnText) btnText.textContent = "Ver Calendario";
+        document.getElementById('clasificaciones').scrollIntoView({ behavior: 'smooth' });
+    });
+}
+
 const anthemAudio = document.getElementById('club-anthem-audio');
 const anthemToggleBtn = document.getElementById('anthem-toggle-btn');
 const anthemIcon = document.getElementById('anthem-icon');
@@ -553,6 +1199,7 @@ if (anthemAudio && anthemToggleBtn) {
 const CONTAINER = document.getElementById('carousel-container');
 const INDEX_EL = document.getElementById('carousel-index');
 const TOTAL_EL = document.getElementById('carousel-total');
+const DOTS_CONTAINER = document.getElementById('carousel-dots');
 
 const carouselItems = [
     { src: 'images/galeria/Campeones Trofeo del Carmen.jpg', alt: 'Campeones Trofeo del Carmen' },
@@ -574,9 +1221,10 @@ let currentIndex = 0;
 function renderCarousel() {
     if (!CONTAINER) return;
     CONTAINER.innerHTML = '';
+    DOTS_CONTAINER.innerHTML = '';
     TOTAL_EL.textContent = carouselItems.length;
     
-    carouselItems.forEach((img) => {
+    carouselItems.forEach((img, idx) => {
         const slide = document.createElement('div');
         slide.className = 'w-full min-w-full h-full flex-shrink-0 relative';
         slide.innerHTML = `
@@ -586,6 +1234,15 @@ function renderCarousel() {
             </div>
         `;
         CONTAINER.appendChild(slide);
+
+        const dot = document.createElement('button');
+        dot.className = `h-2 rounded-full transition-all duration-300 ${idx === currentIndex ? 'w-6 bg-amber-400' : 'w-2 bg-gray-600 hover:bg-gray-400'}`;
+        dot.setAttribute('aria-label', `Ir a foto ${idx + 1}`);
+        dot.addEventListener('click', () => {
+            currentIndex = idx;
+            updateCarousel();
+        });
+        DOTS_CONTAINER.appendChild(dot);
     });
     
     updateCarousel();
@@ -595,6 +1252,11 @@ function updateCarousel() {
     if (!CONTAINER || carouselItems.length === 0) return;
     CONTAINER.style.transform = `translateX(-${currentIndex * 100}%)`;
     INDEX_EL.textContent = currentIndex + 1;
+
+    const dots = DOTS_CONTAINER.children;
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].className = `h-2 rounded-full transition-all duration-300 ${i === currentIndex ? 'w-6 bg-amber-400' : 'w-2 bg-gray-600 hover:bg-gray-400'}`;
+    }
 }
 
 document.getElementById('next-btn')?.addEventListener('click', () => {
@@ -605,7 +1267,7 @@ document.getElementById('next-btn')?.addEventListener('click', () => {
 
 document.getElementById('prev-btn')?.addEventListener('click', () => {
     if (carouselItems.length === 0) return;
-    currentIndex = (currentIndex - 1 + carouselItems.length) % carouselItems.length;
+    currentIndex = (currentIndex + carouselItems.length - 1) % carouselItems.length;
     updateCarousel();
 });
 

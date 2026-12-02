@@ -83,9 +83,189 @@
             pointer-events: none;
             z-index: 15;
         }
+
+        /* Decoración navideña: nieve, luces grandes y brillantes, gorro y Papá Noel cruzando */
+        #snow-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 35;
+        }
+        .xmas-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 0 6px 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent 0px,
+                transparent 34px,
+                rgba(255, 255, 255, 0.22) 34px,
+                rgba(255, 255, 255, 0.22) 36px
+            );
+            border-top: 3px solid rgba(255, 255, 255, 0.26);
+            pointer-events: none;
+        }
+        .xmas-bulb {
+            position: relative;
+            width: 15px;
+            height: 22px;
+            border-radius: 50% 50% 45% 45%;
+            margin-top: 2px;
+            animation: bulbBlinkBig 1.35s infinite alternate;
+        }
+        .xmas-bulb::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: 4px;
+            width: 7px;
+            height: 5px;
+            border-radius: 2px;
+            background: #374151;
+        }
+        .xmas-bulb:nth-child(4n+1) {
+            background: #38bdf8;
+            box-shadow: 0 0 14px #38bdf8, 0 6px 22px rgba(56, 189, 248, 0.9);
+            animation-delay: 0s;
+        }
+        .xmas-bulb:nth-child(4n+2) {
+            background: #facc15;
+            box-shadow: 0 0 14px #facc15, 0 6px 22px rgba(250, 204, 21, 0.95);
+            animation-delay: 0.35s;
+        }
+        .xmas-bulb:nth-child(4n+3) {
+            background: #ef4444;
+            box-shadow: 0 0 14px #ef4444, 0 6px 22px rgba(239, 68, 68, 0.95);
+            animation-delay: 0.7s;
+        }
+        .xmas-bulb:nth-child(4n) {
+            background: #10b981;
+            box-shadow: 0 0 14px #10b981, 0 6px 22px rgba(16, 185, 129, 0.9);
+            animation-delay: 1.05s;
+        }
+        @keyframes bulbBlinkBig {
+            0% { opacity: 0.55; transform: scale(0.95) rotate(-3deg); filter: brightness(0.9); }
+            100% { opacity: 1; transform: scale(1.18) rotate(3deg); filter: brightness(1.45); }
+        }
+
+        /* Papá Noel pasando por la pantalla */
+        #santa-flyby {
+            position: fixed;
+            top: 22vh;
+            left: -240px;
+            z-index: 42;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.65));
+        }
+        #santa-flyby.fly-active {
+            animation: santaCrossScreen 10.5s linear forwards;
+        }
+        @keyframes santaCrossScreen {
+            0% {
+                left: -240px;
+                top: 22vh;
+                opacity: 0;
+                transform: rotate(-4deg) scale(0.95);
+            }
+            8% {
+                opacity: 1;
+            }
+            35% {
+                top: 17vh;
+                transform: rotate(3deg) scale(1);
+            }
+            65% {
+                top: 25vh;
+                transform: rotate(-3deg) scale(1);
+            }
+            92% {
+                opacity: 1;
+            }
+            100% {
+                left: calc(100vw + 240px);
+                top: 19vh;
+                opacity: 0;
+                transform: rotate(2deg) scale(0.95);
+            }
+        }
+        .santa-badge {
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+            border: 2px solid #fde047;
+            color: #ffffff;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.55);
+        }
+
+        .santa-hat {
+            position: absolute;
+            top: -14px;
+            right: -10px;
+            width: 44px;
+            height: 36px;
+            transform: rotate(22deg);
+            pointer-events: none;
+            z-index: 20;
+        }
+        .santa-hat-cone {
+            position: absolute;
+            bottom: 6px;
+            left: 4px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 24px solid #dc2626;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+        .santa-hat-trim {
+            position: absolute;
+            bottom: 2px;
+            left: 1px;
+            width: 36px;
+            height: 8px;
+            background: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.35);
+        }
+        .santa-hat-pom {
+            position: absolute;
+            top: 1px;
+            right: 4px;
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border-radius: 999px;
+            box-shadow: 0 0 8px rgba(255,255,255,0.8);
+        }
     </style>
 </head>
 <body class="bg-interDark text-gray-100 font-sans antialiased overflow-x-hidden relative">
+
+<!-- COPOS DE NIEVE Y DESTELLOS NAVIDEÑOS -->
+<canvas id="snow-canvas"></canvas>
+
+<!-- PAPÁ NOEL PASANDO POR LA WEB -->
+<div id="santa-flyby" aria-hidden="true">
+    <span class="text-amber-300 text-lg animate-pulse">✦ 🎁 ✦</span>
+    <div class="santa-badge">
+        <i class="fa-solid fa-sleigh text-amber-300 mr-1.5"></i>
+        🎅 ¡HO, HO, HO! ¡AÚPA INTER!
+    </div>
+    <span class="text-3xl sm:text-4xl select-none">🛷🎅</span>
+</div>
 
 <!-- MARCA DE AGUA DEL ESCUDO -->
 <div class="fixed inset-0 flex items-center justify-center pointer-events-none opacity-[0.12] z-0 select-none">
@@ -94,11 +274,11 @@
 
 <div class="relative z-10 flex flex-col min-h-screen">
 
-    <!-- BARRA DE ANUNCIO SUPERIOR -->
-    <div class="bg-gradient-to-r from-gray-900 via-zinc-800 to-gray-900 text-amber-400 text-center py-2.5 px-4 text-xs font-black tracking-widest uppercase relative z-45 shadow-md flex items-center justify-center gap-3 border-b border-gray-800">
-        <i class="fa-solid fa-star text-white animate-pulse"></i>
-        <span>¡JORNADA SÁBADO 28 • TODOS AL CAMPO Y NUEVO MERCHANDISING!</span>
-        <i class="fa-solid fa-futbol text-white"></i>
+    <!-- BARRA DE ANUNCIO SUPERIOR NAVIDEÑA -->
+    <div class="bg-gradient-to-r from-gray-900 via-blue-950 to-gray-900 text-amber-400 text-center py-2.5 px-4 text-xs font-black tracking-widest uppercase relative z-45 shadow-md flex items-center justify-center gap-3 border-b border-blue-900/60">
+        <i class="fa-solid fa-sleigh text-red-400 animate-bounce"></i>
+        <span>🎄 ¡NAVIDAD INTERISTA • EL BARRIO SE VISTE DE FIESTA Y FÚTBOL! ✨</span>
+        <i class="fa-solid fa-snowflake text-sky-300 animate-spin" style="animation-duration: 8s;"></i>
     </div>
 
     <!-- NAVBAR PRINCIPAL -->
@@ -106,18 +286,26 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-28">
                 <div class="flex items-center space-x-5">
-                    <a href="index.html" class="h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden bg-[#e6e6e8] p-0.5 shadow-md flex items-center justify-center transition transform hover:scale-105 duration-300 flex-shrink-0">
-                        <img src="images/galeria/image_b5457f.png" alt="Escudo oficial del Club de Fútbol Inter de Moratalaz" class="h-full w-full object-contain rounded-full">
-                    </a>
+                    <div class="relative flex-shrink-0">
+                        <a href="index.html" class="h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden bg-[#e6e6e8] p-0.5 shadow-md flex items-center justify-center transition transform hover:scale-105 duration-300">
+                            <img src="images/galeria/image_b5457f.png" alt="Escudo oficial del Club de Fútbol Inter de Moratalaz" class="h-full w-full object-contain rounded-full">
+                        </a>
+                        <!-- GORRO DE PAPÁ NOEL SOBRE EL ESCUDO -->
+                        <div class="santa-hat" aria-hidden="true">
+                            <div class="santa-hat-cone"></div>
+                            <div class="santa-hat-trim"></div>
+                            <div class="santa-hat-pom"></div>
+                        </div>
+                    </div>
                     <div>
                         <span class="text-xl sm:text-3xl font-black tracking-tighter text-white block italic">INTER DE MORATALAZ</span>
-                        <span class="text-xs text-interBlue font-black tracking-widest uppercase block">Creciendo desde el barrio</span>
+                        <span class="text-xs text-interBlue font-black tracking-widest uppercase block">Creciendo desde el barrio • Navidad 2026</span>
                     </div>
                 </div>
 
                 <div class="hidden lg:flex items-center space-x-6 text-xs font-black uppercase tracking-wider">
                     <a href="#inicio" class="text-interBlue hover:text-white transition">Inicio</a>
-                    <a href="#proximos-partidos" class="text-amber-400 hover:text-amber-300 transition flex items-center animate-pulse"><i class="fa-solid fa-calendar-days mr-1"></i> Próximos Partidos</a>
+                    <a href="#mensaje-navidad" class="text-amber-400 hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-tree mr-1"></i> Navidad Inter</a>
                     <a href="#merchandising" class="text-blue-400 hover:text-amber-300 transition flex items-center"><i class="fa-solid fa-shirt mr-1"></i> Merchandising</a>
                     <a href="#clasificaciones" class="hover:text-interBlue transition">Clasificaciones</a>
                     <a href="#horarios" class="hover:text-interBlue transition">Horarios</a>
@@ -136,9 +324,29 @@
             </div>
         </div>
 
+        <!-- GUIRNALDA DE LUCES NAVIDEÑAS GRANDES Y BRILLANTES -->
+        <div class="xmas-lights" aria-hidden="true">
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+            <span class="xmas-bulb"></span>
+        </div>
+
         <div id="mobile-menu" class="hidden lg:hidden bg-black/95 border-t border-gray-900 px-4 py-6 space-y-4 text-xs font-black uppercase tracking-wider">
             <a href="#inicio" class="block text-interBlue hover:text-white py-2 border-b border-gray-900">Inicio</a>
-            <a href="#proximos-partidos" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900"><i class="fa-solid fa-calendar-days mr-2"></i> Próximos Partidos</a>
+            <a href="#mensaje-navidad" class="block text-amber-400 hover:text-amber-300 py-2 border-b border-gray-900"><i class="fa-solid fa-tree mr-2"></i> Mensaje de Navidad</a>
             <a href="#merchandising" class="block text-blue-400 hover:text-amber-300 py-2 border-b border-gray-900"><i class="fa-solid fa-shirt mr-2"></i> Merchandising Oficial</a>
             <a href="#clasificaciones" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">Clasificaciones Oficiales</a>
             <a href="#horarios" class="block text-gray-300 hover:text-interBlue py-2 border-b border-gray-900">Horarios</a>
@@ -149,13 +357,13 @@
         </div>
     </nav>
 
-    <!-- HERO PRINCIPAL -->
+    <!-- HERO PRINCIPAL CON ESPÍRITU NAVIDEÑO -->
     <header id="inicio" class="relative bg-black py-20 px-4 text-center overflow-hidden border-b-4 border-black">
         <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[400px] bg-interBlue/20 rounded-full blur-[120px] pointer-events-none"></div>
 
         <div class="max-w-5xl mx-auto relative z-10 pt-2">
             <div class="inline-flex items-center space-x-2 bg-amber-500/10 border border-amber-500/40 text-amber-400 text-xs font-black uppercase px-5 py-2 rounded-full tracking-widest mb-6 shadow-neon-gold">
-                <i class="fa-solid fa-shield-halved animate-pulse"></i> <span>COMPETICIÓN OFICIAL • ¡SENTIMIENTO E INTER!</span>
+                <i class="fa-solid fa-sleigh text-red-400 animate-pulse"></i> <span>NAVIDAD EN EL INTER • ¡FELICES FIESTAS Y SENTIMIENTO E INTER!</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white italic tracking-tighter leading-tight uppercase mb-6">
@@ -164,17 +372,21 @@
             </h1>
             
             <p class="text-sm sm:text-lg text-gray-300 max-w-2xl mx-auto font-medium leading-relaxed mb-10">
-                Nuestros equipos defienden con pasión los colores del club cada semana en los campos de Madrid.
+                Nuestros equipos defienden con pasión los colores del club cada semana en los campos de Madrid. ¡Feliz Navidad y próspero 2027 a toda la familia del Inter! 🎅🎄⚽
             </p>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-black uppercase tracking-wider">
-                <a href="#proximos-partidos" class="bg-amber-500 hover:bg-amber-600 text-black px-7 py-3.5 rounded-xl shadow-neon-gold transition transform hover:-translate-y-1 flex items-center space-x-2">
-                    <i class="fa-solid fa-calendar-days"></i>
-                    <span>Próximos Partidos</span>
+                <a href="#mensaje-navidad" class="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white border border-amber-300/50 px-7 py-3.5 rounded-xl shadow-lg transition transform hover:-translate-y-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-sleigh text-amber-300"></i>
+                    <span>Felicitación del Club</span>
                 </a>
                 <a href="#merchandising" class="bg-interBlue hover:bg-blue-700 text-white px-7 py-3.5 rounded-xl shadow-neon-blue transition transform hover:-translate-y-1 flex items-center space-x-2">
-                    <i class="fa-solid fa-shirt"></i>
-                    <span>Merchandising</span>
+                    <i class="fa-solid fa-gifts text-amber-300"></i>
+                    <span>Regalos &amp; Merchandising</span>
+                </a>
+                <a href="#clasificaciones" class="bg-amber-500 hover:bg-amber-600 text-black px-7 py-3.5 rounded-xl shadow-neon-gold transition transform hover:-translate-y-1 flex items-center space-x-2">
+                    <i class="fa-solid fa-ranking-star"></i>
+                    <span>Clasificaciones</span>
                 </a>
             </div>
         </div>
@@ -182,186 +394,51 @@
 
     <div class="h-4 inter-stripes shadow-inner relative z-20"></div>
 
-    <!-- SECCIÓN PRÓXIMOS PARTIDOS (CARTELES EN images/carteles/) -->
-    <section id="proximos-partidos" class="bg-gradient-to-b from-black via-zinc-950 to-black py-20 px-4 border-b border-gray-800 relative z-10 overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-interBlue/10 rounded-full blur-[160px] pointer-events-none"></div>
+    <!-- MENSAJE NAVIDEÑO OFICIAL DE PARTE DEL CLUB -->
+    <section id="mensaje-navidad" class="bg-gradient-to-b from-black via-blue-950/25 to-black py-16 px-4 border-b border-gray-800 relative z-10 overflow-hidden">
+        <div class="absolute -left-24 top-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-red-600/10 rounded-full blur-[150px] pointer-events-none"></div>
+        <div class="absolute -right-24 top-1/2 -translate-y-1/2 w-[420px] h-[420px] bg-interBlue/20 rounded-full blur-[150px] pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto relative z-10 space-y-12">
-            <div class="text-center max-w-3xl mx-auto">
-                <span class="bg-amber-500 text-black font-black text-xs uppercase px-5 py-2 rounded-full tracking-widest inline-block mb-3 shadow-neon-gold animate-bounce">
-                    <i class="fa-solid fa-calendar-days mr-1.5"></i> SÁBADO 28 DE NOVIEMBRE DE 2026
-                </span>
-                <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight italic uppercase">
-                    🔥 PRÓXIMOS PARTIDOS Y CARTELES
-                </h2>
-                <p class="text-gray-300 text-sm sm:text-base font-medium mt-3">
-                    Consulta las convocatorias de la jornada y haz clic en cada cartel oficial para verlo ampliado.
-                </p>
-                <div class="h-1 w-32 bg-amber-500 mx-auto mt-4 shadow-neon-gold"></div>
-            </div>
-
-            <!-- GRID DE 4 PARTIDOS CON CARTEL INTEGRADO -->
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7">
-                
-                <!-- BENJAMÍN (DERBY INTER) -->
-                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-amber-500/60 hover:border-amber-400 p-5 rounded-3xl shadow-neon-gold backdrop-blur-md flex flex-col justify-between transition duration-300">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-amber-500 text-black text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-gold">BENJAMÍN • DERBY</span>
-                            <span class="text-[11px] font-black text-amber-400 uppercase">SÁBADO 28</span>
-                        </div>
-
-                        <div class="relative rounded-2xl overflow-hidden border border-amber-500/30 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/benjamin-j2.jpeg', 'Cartel Derby Inter • Benjamín A vs Benjamín B')">
-                            <img src="images/carteles/benjamin-j2.jpeg" alt="Cartel Derby Inter Benjamín A vs Benjamín B" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                            <div class="absolute bottom-2 right-2 bg-black/85 border border-amber-400/50 text-amber-400 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
-                                <i class="fa-solid fa-expand"></i> Ver cartel
-                            </div>
-                        </div>
-
-                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
-                            BENJAMÍN A VS. BENJAMÍN B
-                        </h3>
-                        
-                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-clock text-amber-400 mr-1.5"></i> Hora partido:</span>
-                                <span class="text-amber-400 font-bold">10:00</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
-                                <span class="text-white font-bold">09:30 (ser puntuales)</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
-                                <span class="text-gray-200 font-bold">Wilfred Agbonabare (Entrevías)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
-                        <p class="text-[11px] font-black text-amber-400 uppercase tracking-wider">¡Derby Interrrrr • Ser puntuales!</p>
-                    </div>
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="bg-gradient-to-br from-gray-900/95 via-black to-blue-950/50 border-2 border-amber-400/50 rounded-3xl p-7 sm:p-11 shadow-neon-gold relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-gray-800/90">
+                    <span class="bg-gradient-to-r from-red-600 to-red-700 text-white border border-amber-300/50 text-xs font-black uppercase px-4 py-1.5 rounded-full tracking-widest inline-flex items-center gap-2 shadow-md">
+                        <i class="fa-solid fa-sleigh text-amber-300"></i> MENSAJE NAVIDEÑO DEL CLUB
+                    </span>
+                    <span class="text-xs font-black text-amber-400 uppercase tracking-widest flex items-center gap-1.5">
+                        <i class="fa-solid fa-star text-amber-300"></i> NAVIDAD 2026 • AÑO NUEVO 2027
+                    </span>
                 </div>
 
-                <!-- ALEVÍN (J.6) -->
-                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">ALEVÍN • J.6</span>
-                            <span class="text-[11px] font-black text-blue-400 uppercase">28 NOV 2026</span>
-                        </div>
-
-                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/alevin-j6.jpeg', 'Cartel Alevín Jornada 6 • Innova Moratalaz B vs CDE Inter de Moratalaz')">
-                            <img src="images/carteles/alevin-j6.jpeg" alt="Cartel partido Alevín Jornada 6" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
-                                <i class="fa-solid fa-expand"></i> Ver cartel
-                            </div>
-                        </div>
-
-                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-1">
-                            INNOVA MORATALAZ B VS. INTER
-                        </h3>
-                        <p class="text-[10px] text-gray-400 uppercase font-bold tracking-wider mb-3">
-                            Equipación: Azul y Negra
-                        </p>
-                        
-                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora:</span>
-                                <span class="text-blue-400 font-bold">09:00</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Citación:</span>
-                                <span class="text-amber-400 font-bold">08:30</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
-                                <span class="text-gray-200 font-bold">Arroyo Media Legua (Trece Rosas)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
-                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Pasión Fútbol Base • Citación 08:30!</p>
-                    </div>
+                <div class="space-y-4 text-gray-200 text-sm sm:text-base leading-relaxed">
+                    <h2 class="text-2xl sm:text-4xl font-black text-white italic uppercase tracking-tight">
+                        🎅 ¡FELIZ NAVIDAD, FAMILIA DEL <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-amber-400">INTER DE MORATALAZ</span>!
+                    </h2>
+                    <p>
+                        Llegan estas fechas mágicas en las que cambiamos por unos días las botas de tacos por las luces del barrio, pero el latido sigue siendo el mismo: <strong class="text-amber-400">sentimiento, compañerismo y orgullo de Moratalaz</strong>.
+                    </p>
+                    <p>
+                        Desde el club queremos dar las gracias a cada jugador por dejarse el alma en cada entrenamiento, a los cuerpos técnicos por enseñar mucho más que fútbol, a las familias por llenar de vida cada grada y a nuestros colaboradores por empujar siempre con nosotros.
+                    </p>
+                    <p class="text-blue-200 font-semibold italic">
+                        Que Papá Noel y los Reyes Magos traigan salud, risas en casa, muchos goles por celebrar y un 2027 lleno de fútbol y barrio. ¡Vamooooos Interrrrr! 🎄⚽💙🖤
+                    </p>
                 </div>
 
-                <!-- CADETE (J.3 • LIGA MUNICIPAL) -->
-                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">CADETE • J.3</span>
-                            <span class="text-[11px] font-black text-blue-400 uppercase">LIGA MUNICIPAL</span>
+                <div class="mt-7 pt-5 border-t border-gray-800/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-interBlue/20 border border-blue-400/40 flex items-center justify-center text-amber-400 text-lg">
+                            <i class="fa-solid fa-shield-halved"></i>
                         </div>
-
-                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/cadete-j3.jpeg', 'Cartel Cadete Jornada 3 • Inter de Moratalaz vs CEU San Pablo')">
-                            <img src="images/carteles/cadete-j3.jpeg" alt="Cartel partido Cadete Jornada 3 Inter de Moratalaz vs CEU San Pablo" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
-                                <i class="fa-solid fa-expand"></i> Ver cartel
-                            </div>
-                        </div>
-
-                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
-                            INTER DE MORATALAZ (LOCAL) VS. CEU SAN PABLO
-                        </h3>
-                        
-                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora partido:</span>
-                                <span class="text-blue-400 font-bold">10:30</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
-                                <span class="text-amber-400 font-bold">09:45 (ser puntuales)</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
-                                <span class="text-gray-200 font-bold">Wilfred Agbonabare (Entrevías)</span>
-                            </div>
+                        <div>
+                            <p class="text-xs font-black text-white uppercase tracking-wider">Junta Directiva, Cuerpo Técnico y Familia del Club</p>
+                            <p class="text-[11px] text-amber-400 font-bold uppercase tracking-widest">Club Inter de Moratalaz • Creciendo desde el barrio</p>
                         </div>
                     </div>
-                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
-                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Vamooooos Interrrrr!</p>
-                    </div>
+                    <span class="bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-black uppercase px-4 py-2 rounded-xl tracking-wider">
+                        ✨ ¡Felices Fiestas!
+                    </span>
                 </div>
-
-                <!-- INFANTIL (J.8) -->
-                <div class="bg-gradient-to-br from-gray-900/95 via-black to-zinc-950 border-2 border-interBlue/60 hover:border-blue-400 p-5 rounded-3xl shadow-neon-blue backdrop-blur-md flex flex-col justify-between transition duration-300">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <span class="bg-interBlue text-white text-xs font-black px-3 py-1 rounded-md uppercase tracking-wider shadow-neon-blue">INFANTIL • J.8</span>
-                            <span class="text-[11px] font-black text-blue-400 uppercase">SÁBADO 28 NOV</span>
-                        </div>
-
-                        <div class="relative rounded-2xl overflow-hidden border border-interBlue/40 bg-black mb-4 group cursor-pointer aspect-[4/5]" onclick="abrirModalImagen('images/carteles/infantil-j8.jpeg', 'Cartel Infantil Jornada 8 • CDE Inter de Moratalaz vs CDE Innova Moratalaz C')">
-                            <img src="images/carteles/infantil-j8.jpeg" alt="Cartel partido Infantil Jornada 8" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                            <div class="absolute bottom-2 right-2 bg-black/85 border border-blue-400/50 text-blue-300 text-[10px] font-black uppercase px-2.5 py-1 rounded-lg flex items-center gap-1">
-                                <i class="fa-solid fa-expand"></i> Ver cartel
-                            </div>
-                        </div>
-
-                        <h3 class="text-lg font-black text-white italic uppercase tracking-tight mb-3">
-                            C.D.E INTER VS. C.D.E INNOVA MORATALAZ C
-                        </h3>
-                        
-                        <div class="space-y-2 text-xs text-gray-300 font-medium mb-5">
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-clock text-blue-400 mr-1.5"></i> Hora partido:</span>
-                                <span class="text-blue-400 font-bold">12:00</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-stopwatch text-interBlue mr-1.5"></i> Hora citación:</span>
-                                <span class="text-amber-400 font-bold">11:15 (ser puntuales)</span>
-                            </div>
-                            <div class="bg-black/80 p-2.5 rounded-xl border border-gray-800 flex items-center justify-between">
-                                <span class="text-gray-400"><i class="fa-solid fa-map-pin text-red-500 mr-1.5"></i> Campo:</span>
-                                <span class="text-gray-200 font-bold">La Almudena (C\ Nicolás Salmerón)</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="bg-black/80 border border-gray-800 p-2.5 rounded-xl text-center">
-                        <p class="text-[11px] font-black text-interBlue uppercase tracking-wider">¡Venir a animar al Inter!</p>
-                    </div>
-                </div>
-
             </div>
         </div>
     </section>
@@ -376,7 +453,7 @@
         <div class="max-w-7xl mx-auto relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-14">
                 <span class="bg-interBlue/20 text-blue-300 border border-blue-400/40 font-black text-xs uppercase px-4 py-1.5 rounded-full tracking-widest inline-block mb-3 shadow-neon-blue">
-                    <i class="fa-solid fa-bag-shopping text-amber-400 mr-1.5"></i> JUNTOS SOMOS MÁS • VENTA OFICIAL
+                    <i class="fa-solid fa-sleigh text-red-400 mr-1.5"></i> JUNTOS SOMOS MÁS • REGALOS DE NAVIDAD
                 </span>
                 <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight italic uppercase">
                     MERCHANDISING <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-amber-400">INTER DE MORATALAZ</span>
@@ -390,7 +467,13 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
                 <!-- COLUMNA IZQUIERDA: CARTEL OFICIAL CON ANIMACIÓN Y ZOOM -->
                 <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="w-full max-w-md merch-float">
+                    <div class="w-full max-w-md merch-float relative">
+                        <!-- PAPÁ NOEL FESTIVO EN LA ESQUINA DEL CARTEL -->
+                        <div class="hidden sm:flex items-center gap-2 bg-gradient-to-r from-red-600 to-red-700 text-white border border-amber-300/70 px-3.5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-wider shadow-lg absolute -top-4 right-3 z-20">
+                            <i class="fa-solid fa-sleigh text-amber-300"></i>
+                            <span>🎅 ¡Pídeselo a Papá Noel!</span>
+                        </div>
+
                         <div class="relative rounded-3xl overflow-hidden border-2 border-blue-400/60 bg-gradient-to-b from-gray-900 via-black to-blue-950/60 p-3 merch-card-glow shimmer-layer group cursor-pointer" onclick="abrirModalImagen('images/carteles/merchandising.jpeg', 'Catálogo Oficial • Club Inter de Moratalaz')">
                             <div class="relative rounded-2xl overflow-hidden bg-black">
                                 <img src="images/carteles/merchandising.jpeg" alt="Catálogo de venta oficial Club Inter de Moratalaz" class="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-105">
@@ -507,7 +590,7 @@
         </div>
     </section>
 
-    <!-- MODAL PARA VER CARTELES DE PARTIDOS Y MERCHANDISING AMPLIADOS -->
+    <!-- MODAL PARA VER CARTELES DE MERCHANDISING AMPLIADOS -->
     <div id="modal-cartel" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4" onclick="cerrarModalCartel()">
         <div class="relative max-w-2xl w-full bg-gray-950 border-2 border-blue-400/60 rounded-3xl p-4 shadow-neon-blue" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between pb-3 mb-3 border-b border-gray-800">
@@ -1110,6 +1193,88 @@
 </div>
 
 <script>
+// Papá Noel pasando por la pantalla cada ~14 segundos
+(function initSantaFlyby() {
+    const santaEl = document.getElementById('santa-flyby');
+    if (!santaEl) return;
+
+    function launchSanta() {
+        santaEl.classList.remove('fly-active');
+        void santaEl.offsetWidth;
+        santaEl.classList.add('fly-active');
+    }
+
+    setTimeout(launchSanta, 1500);
+    setInterval(launchSanta, 14500);
+})();
+
+// Copos de nieve y destellos navideños variados
+(function initSnow() {
+    const canvas = document.getElementById('snow-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+    });
+
+    const flakes = Array.from({ length: 75 }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1.2,
+        speedY: Math.random() * 1.15 + 0.45,
+        speedX: Math.random() * 0.85 - 0.42,
+        opacity: Math.random() * 0.6 + 0.25,
+        isSparkle: i % 9 === 0,
+        twinkleOffset: Math.random() * Math.PI * 2
+    }));
+
+    function drawSparkle(x, y, size, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeStyle = `rgba(251, 191, 36, ${alpha})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-size * 1.8, 0);
+        ctx.lineTo(size * 1.8, 0);
+        ctx.moveTo(0, -size * 1.8);
+        ctx.lineTo(0, size * 1.8);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        const now = performance.now() * 0.004;
+        flakes.forEach(f => {
+            if (f.isSparkle) {
+                const pulseAlpha = Math.max(0.2, Math.min(0.9, f.opacity + Math.sin(now + f.twinkleOffset) * 0.3));
+                drawSparkle(f.x, f.y, f.r, pulseAlpha);
+            } else {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+                ctx.fill();
+            }
+
+            f.y += f.speedY;
+            f.x += f.speedX + Math.sin(f.y * 0.015) * 0.4;
+
+            if (f.y > height) {
+                f.y = -8;
+                f.x = Math.random() * width;
+            }
+            if (f.x > width) f.x = 0;
+            if (f.x < 0) f.x = width;
+        });
+        requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+})();
+
 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
 const mobileMenu = document.getElementById('mobile-menu');
 
